@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cache Visualizer (LRU/LFU)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Cache Visualizer</h1>
+      <p class="subtitle">Watch LRU and LFU eviction policies in action</p>
+    </header>
+
+    <main class="dashboard">
+      <!-- Settings Panel -->
+      <section class="panel settings-panel">
+        <h2>Settings</h2>
+        <div class="settings-grid">
+          <label class="field">
+            <span class="field-label">Capacity</span>
+            <input type="number" id="capacity" min="1" max="12" value="4" aria-label="Cache capacity">
+          </label>
+          <fieldset class="policy-toggle">
+            <legend class="field-label">Eviction Policy</legend>
+            <label class="radio-label">
+              <input type="radio" name="policy" value="lru" checked>
+              <span>LRU</span>
+              <small>Least Recently Used</small>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="policy" value="lfu">
+              <span>LFU</span>
+              <small>Least Frequently Used</small>
+            </label>
+          </fieldset>
+        </div>
+      </section>
+
+      <!-- Operations Panel -->
+      <section class="panel operations-panel">
+        <h2>Operations</h2>
+        <div class="operations-grid">
+          <label class="field">
+            <span class="field-label">Key</span>
+            <input type="text" id="key-input" placeholder="e.g. 1" aria-label="Key">
+          </label>
+          <label class="field">
+            <span class="field-label">Value</span>
+            <input type="text" id="value-input" placeholder="e.g. apple" aria-label="Value">
+          </label>
+        </div>
+        <div class="button-row">
+          <button type="button" id="btn-add" class="btn btn-primary">Add Item</button>
+          <button type="button" id="btn-access" class="btn btn-secondary">Access Item</button>
+          <button type="button" id="btn-demo" class="btn btn-accent">Run Demo Sequence</button>
+          <button type="button" id="btn-reset" class="btn btn-danger">Reset</button>
+        </div>
+      </section>
+
+      <!-- Cache Visualization -->
+      <section class="panel cache-panel">
+        <div class="cache-header">
+          <h2>Cache Slots</h2>
+          <span id="cache-status" class="cache-status">0 / 4 items</span>
+        </div>
+        <div id="cache-slots" class="cache-slots" aria-live="polite">
+          <!-- Slots rendered by JavaScript -->
+        </div>
+        <p class="cache-hint">
+          <span class="hint-front">← Most recent / highest priority</span>
+          <span class="hint-back">Least recent / lowest priority →</span>
+        </p>
+      </section>
+
+      <!-- Event Log -->
+      <section class="panel log-panel">
+        <h2>Event Log</h2>
+        <div id="event-log" class="event-log" aria-live="polite">
+          <p class="log-entry log-info">Cache ready. Set capacity and policy, then add or access items.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Frontend-only · Vanilla HTML, CSS &amp; JavaScript · Works offline</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
